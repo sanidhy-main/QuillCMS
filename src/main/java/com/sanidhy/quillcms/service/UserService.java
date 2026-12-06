@@ -68,6 +68,14 @@ public class UserService {
         return userMapper.toResponseDTO(user);
     }
 
+    public UserResponseDTO getUserByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        return userMapper.toResponseDTO(user);
+    }
+
     public UserResponseDTO updateUser(long id, UpdateUserDTO dto) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));
@@ -89,6 +97,41 @@ public class UserService {
         User updatedUser = userRepository.save(user);
 
         return userMapper.toResponseDTO(updatedUser);
+    }
+
+    public UserResponseDTO updateUser(String username, UpdateUserDTO dto) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        if (dto.getUsername() != null) {
+            user.setUsername(dto.getUsername());
+        }
+
+        if (dto.getBio() != null) {
+            user.setBio(dto.getBio());
+        }
+
+        if (dto.getDOB() != null) {
+            user.setDob(dto.getDOB());
+        }
+
+        if (dto.getEmail() != null) {
+            user.setEmail(dto.getEmail());
+        }
+
+        if (dto.getMobile() != null) {
+            user.setMobileNumber(dto.getMobile());
+        }
+
+        if (userRepository.existsByUsername(dto.getUsername())) {
+            throw new UsernameAlreadyExistsException("Username already exists");
+        }
+
+        if (userRepository.existsByEmail(dto.getEmail())) {
+            throw new EmailAlreadyExistsException("Email already exists");
+        }
+
+        return userMapper.toResponseDTO(user);
     }
 
     public void deleteUser(long id) {
@@ -131,6 +174,14 @@ public class UserService {
         userRepository.delete(user);
     }
 
+    public void deleteUserByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        deleteUser(user.getId());
+    }
+
     public void followUser(User follower, User following) {
         if (follower.equals(following)) {
             throw new InvalidUserDataException("Cannot follow yourself");
@@ -144,6 +195,18 @@ public class UserService {
         userRepository.save(follower);
     }
 
+    public void followUser(String username, long targetId) {
+        User follower = userRepository.findByUsername(username)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        User following = userRepository.findById(targetId)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        followUser(follower, following);
+    }
+
     public void unfollowUser(User follower, User following) {
         if (!follower.getFollowingSet().contains(following)) {
             throw new NotFollowingException("Not following this user");
@@ -151,6 +214,18 @@ public class UserService {
 
         follower.getFollowingSet().remove(following);
         userRepository.save(follower);
+    }
+
+    public void unfollowUser(String username, long targetId) {
+        User follower = userRepository.findByUsername(username)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        User following = userRepository.findById(targetId)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        unfollowUser(follower, following);
     }
 
     public void blockUser(User blocker, User blocking) {
@@ -170,6 +245,18 @@ public class UserService {
         userRepository.save(blocking);
     }
 
+    public void blockUser(String username, long targetId) {
+        User blocker = userRepository.findByUsername(username)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        User blocking = userRepository.findById(targetId)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        blockUser(blocker, blocking);
+    }
+
     public void unblockUser(User blocker, User blocking) {
         if (!blocker.getBlockingSet().contains(blocking)) {
             throw new NotBlockedException("Not blocking this user");
@@ -177,5 +264,37 @@ public class UserService {
 
         blocker.getBlockingSet().remove(blocking);
         userRepository.save(blocker);
+    }
+
+    public void blockUser(String username, long targetId) {
+        User blocker = userRepository.findByUsername(username)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        User blocking = userRepository.findById(targetId)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        unblockUser(blocker, blocking);
+    }
+
+    public Set<UserResponseDTO> getFollowingSet(long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        return user.getFollowingSet()
+                .stream()
+                .map(mapper::toResponseDTO)
+                .collect(Collectors.toSet());
+    }
+
+    public Set<UserResponseDTO> getBlockingSet(long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        return user.getBlockingSet()
+                .stream()
+                .map(mapper::toResponseDTO)
+                .collect(Collectors.toSet());
     }
 }
