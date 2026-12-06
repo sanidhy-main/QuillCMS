@@ -1,6 +1,9 @@
 package com.sanidhy.quillcms.dto.user;
 
 import java.time.LocalDate;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class CreateUserDTO {
     @NotBlank
@@ -28,11 +31,11 @@ public class CreateUserDTO {
         this.bio = bio;
     }
 
-    public void setDOB(int year, int month, int day) {
+    public void setDob(int year, int month, int day) {
         this.dob = LocalDate.of(year, month, day);
     }
 
-    public void setDOB(LocalDate dob) {
+    public void setDob(LocalDate dob) {
         this.dob = dob;
     }
 
@@ -40,8 +43,8 @@ public class CreateUserDTO {
         this.email = email;
     }
 
-    public void setMobile(String mobile) {
-        this.mobileNumber = mobile;
+    public void setMobileNumber(String mobileNumber) {
+        this.mobileNumber = mobileNumber;
     }
 
     public void setPassword(String password) {
@@ -56,7 +59,7 @@ public class CreateUserDTO {
         return this.bio;
     }
 
-    public LocalDate getDOB() {
+    public LocalDate getDob() {
         return this.dob;
     }
 
@@ -64,7 +67,7 @@ public class CreateUserDTO {
         return this.email;
     }
 
-    public String getMobile() {
+    public String getMobileNumber() {
         return this.mobileNumber;
     }
 

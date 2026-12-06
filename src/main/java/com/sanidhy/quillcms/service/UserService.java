@@ -22,6 +22,8 @@ import com.sanidhy.quillcms.repository.PostRepository;
 import com.sanidhy.quillcms.repository.CommentRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -52,6 +54,7 @@ public class UserService {
         if (userRepository.existsByEmail(dto.getEmail())) {
             throw new EmailAlreadyExistsException("Email already exists");
         }
+
 
         User user = userMapper.toEntity(dto);
 
@@ -111,16 +114,16 @@ public class UserService {
             user.setBio(dto.getBio());
         }
 
-        if (dto.getDOB() != null) {
-            user.setDob(dto.getDOB());
+        if (dto.getDob() != null) {
+            user.setDob(dto.getDob());
         }
 
         if (dto.getEmail() != null) {
             user.setEmail(dto.getEmail());
         }
 
-        if (dto.getMobile() != null) {
-            user.setMobileNumber(dto.getMobile());
+        if (dto.getMobileNumber() != null) {
+            user.setMobileNumber(dto.getMobileNumber());
         }
 
         if (userRepository.existsByUsername(dto.getUsername())) {
@@ -266,7 +269,7 @@ public class UserService {
         userRepository.save(blocker);
     }
 
-    public void blockUser(String username, long targetId) {
+    public void unblockUser(String username, long targetId) {
         User blocker = userRepository.findByUsername(username)
                 .orElseThrow(() ->
                         new UserNotFoundException("User not found"));
@@ -284,7 +287,7 @@ public class UserService {
 
         return user.getFollowingSet()
                 .stream()
-                .map(mapper::toResponseDTO)
+                .map(userMapper::toResponseDTO)
                 .collect(Collectors.toSet());
     }
 
@@ -294,7 +297,7 @@ public class UserService {
 
         return user.getBlockingSet()
                 .stream()
-                .map(mapper::toResponseDTO)
+                .map(userMapper::toResponseDTO)
                 .collect(Collectors.toSet());
     }
 }

@@ -23,17 +23,17 @@ public class UserResponseDTO {
     public void setBio(String bio) {
         this.bio = bio;
     }
-    public void setDOB(int year, int month, int day) {
+    public void setDob(int year, int month, int day) {
         this.dob = LocalDate.of(year, month, day);
     }
-    public void setDOB(LocalDate dob) {
+    public void setDob(LocalDate dob) {
         this.dob = dob;
     }
     public void setEmail(String email) {
         this.email = email;
     }
-    public void setMobile(String mobile) {
-        this.mobileNumber = mobile;
+    public void setMobileNumber(String mobileNumber) {
+        this.mobileNumber = mobileNumber;
     }
 
     public long getId() {
@@ -45,13 +45,13 @@ public class UserResponseDTO {
     public String getBio() {
         return this.bio;
     }
-    public LocalDate getDOB() {
+    public LocalDate getDob() {
         return this.dob;
     }
     public String getEmail() {
         return this.email;
     }
-    public String getMobile() {
+    public String getMobileNumber() {
         return this.mobileNumber;
     }
     public Set<UserResponseDTO> getFollowingSet() {

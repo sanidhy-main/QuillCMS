@@ -73,11 +73,11 @@ public class User {
         this.bio = bio;
     }
 
-    public void setDOB(int year, int month, int day) {
+    public void setDob(int year, int month, int day) {
         this.dob = LocalDate.of(year, month, day);
     }
 
-    public void setDOB(LocalDate dob) {
+    public void setDob(LocalDate dob) {
         this.dob = dob;
     }
 
@@ -85,7 +85,7 @@ public class User {
         this.email = email;
     }
 
-    public void setMobile(String mobile) {
+    public void setMobileNumber(String mobile) {
         this.mobileNumber = mobile;
     }
 
@@ -105,7 +105,7 @@ public class User {
         return this.bio;
     }
 
-    public LocalDate getDOB() {
+    public LocalDate getDob() {
         return this.dob;
     }
 
@@ -113,7 +113,7 @@ public class User {
         return this.email;
     }
 
-    public String getMobile() {
+    public String getMobileNumber() {
         return this.mobileNumber;
     }
 

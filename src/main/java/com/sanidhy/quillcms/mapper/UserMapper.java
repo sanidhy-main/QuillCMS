@@ -13,9 +13,9 @@ public class UserMapper {
 
         user.setUsername(dto.getUsername());
         user.setBio(dto.getBio());
-        user.setDOB(dto.getDOB());
+        user.setDob(dto.getDob());
         user.setEmail(dto.getEmail());
-        user.setMobile(dto.getMobile());
+        user.setMobileNumber(dto.getMobileNumber());
 
         return user;
     }
@@ -26,9 +26,9 @@ public class UserMapper {
         response.setId(user.getId());
         response.setUsername(user.getUsername());
         response.setBio(user.getBio());
-        response.setDOB(user.getDOB());
+        response.setDob(user.getDob());
         response.setEmail(user.getEmail());
-        response.setMobile(user.getMobile());
+        response.setMobileNumber(user.getMobileNumber());
 
         return response;
     }
@@ -42,16 +42,16 @@ public class UserMapper {
             user.setBio(dto.getBio());
         }
 
-        if (dto.getDOB() != null) {
-            user.setDOB(dto.getDOB());
+        if (dto.getDob() != null) {
+            user.setDob(dto.getDob());
         }
 
         if (dto.getEmail() != null) {
             user.setEmail(dto.getEmail());
         }
 
-        if (dto.getMobile() != null) {
-            user.setMobile(dto.getMobile());
+        if (dto.getMobileNumber() != null) {
+            user.setMobileNumber(dto.getMobileNumber());
         }
     }
 }
