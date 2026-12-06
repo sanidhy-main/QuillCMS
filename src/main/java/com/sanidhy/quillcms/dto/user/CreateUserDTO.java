@@ -3,11 +3,21 @@ package com.sanidhy.quillcms.dto.user;
 import java.time.LocalDate;
 
 public class CreateUserDTO {
+    @NotBlank
+    @Size(min = 3, max = 20)
     private String username;
+
     private String bio;
     private LocalDate dob;
+
+    @Email
+    @NotBlank
     private String email;
+
     private String mobileNumber;
+
+    @NotBlank
+    @Size(min = 8)
     private String password;
 
     public void setUsername(String username) {
