@@ -15,6 +15,9 @@ import com.sanidhy.quillcms.exception.NotLikedException;
 import java.util.List;
 import com.sanidhy.quillcms.entity.Comment;
 import com.sanidhy.quillcms.repository.CommentRepository;
+import org.springframework.security.core.Authentication;
+import java.util.ArrayList;
+import com.sanidhy.quillcms.service.CommentService;
 
 @Service
 @Transactional
@@ -50,7 +53,7 @@ public class PostService {
         return postMapper.toResponseDTO(updatedPost);
     }
 
-    public void likePost(long postId, User user) {
+    public PostResponseDTO likePost(long postId, User user) {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new PostNotFoundException("Post not found"));
 
@@ -60,9 +63,11 @@ public class PostService {
 
         post.getLikes().add(user);
         postRepository.save(post);
+
+        return postMapper.toResponseDTO(post);
     }
 
-    public void unlikePost(long postId, User user) {
+    public PostResponseDTO unlikePost(long postId, User user) {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new PostNotFoundException("Post not found"));
 
@@ -72,6 +77,8 @@ public class PostService {
 
         post.getLikes().remove(user);
         postRepository.save(post);
+
+        return postMapper.toResponseDTO(post);
     }
 
     public PostResponseDTO getPostById(long id) {
@@ -96,5 +103,28 @@ public class PostService {
         post.getLikes().clear();
 
         postRepository.delete(post);
+    }
+
+    public boolean verifyUserByPost(Authentication authentication, long id) {
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> new PostNotFoundException("Post not found"));
+
+        User user = post.getUser();
+        String username = user.getUsername();
+        String current = authentication.getName();
+
+        return username.equals(current);
+    }
+
+    public List<PostResponseDTO> getAllPosts() {
+        List<Post> posts = postRepository.findAll();
+        List<PostResponseDTO> allPosts = new ArrayList();
+
+        for (Post post : posts) {
+            PostResponseDTO dto = postMapper.toResponseDTO(post);
+            allPosts.add(dto);
+        }
+
+        return allPosts;
     }
 }

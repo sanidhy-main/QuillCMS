@@ -79,6 +79,12 @@ public class UserService {
         return userMapper.toResponseDTO(user);
     }
 
+    public User getEntityByUsername(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+    }
+
     public UserResponseDTO updateUser(long id, UpdateUserDTO dto) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));

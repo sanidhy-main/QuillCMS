@@ -14,6 +14,7 @@ import com.sanidhy.quillcms.exception.CommentNotFoundException;
 import com.sanidhy.quillcms.dto.comment.UpdateCommentDTO;
 import java.util.List;
 import com.sanidhy.quillcms.exception.NotLikedException;
+import java.util.ArrayList;
 
 @Service
 @Transactional
@@ -101,5 +102,17 @@ public class CommentService {
 
         comment.getLikes().clear();
         commentRepository.delete(comment);
+    }
+
+    public List<CommentResponseDTO> getCommentsByPostId(long id) {
+        List<Comment> comments = commentRepository.findByPost_Id(id);
+        List<CommentResponseDTO> allComments = new ArrayList();
+
+        for (Comment comment : comments) {
+            CommentResponseDTO dto = commentMapper.toResponseDTO(comment);
+            allComments.add(dto);
+        }
+
+        return allComments;
     }
 }
