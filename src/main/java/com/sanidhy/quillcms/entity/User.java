@@ -22,7 +22,7 @@ public class User {
     @Column(name = "id")
     private long id;
 
-    @Column(name = "username")
+    @Column(unique = true, nullable = false)
     private String username;
 
     @Column(name = "bio")
@@ -34,7 +34,7 @@ public class User {
     @Column(name = "is_admin")
     private boolean isAdmin;
 
-    @Column(name = "email")
+    @Column(unique = true, nullable = false)
     private String email;
 
     @Column(name = "mobile_number")

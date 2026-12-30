@@ -62,13 +62,10 @@ public class PostController {
         }
     }
 
+    @PreAuthorize("hasRole('ADMIN') or @postService.isOwner(authentication, #id)")
     @DeleteMapping("/{id}")
-    public void deletePost(Authentication authentication, @PathVariable long id) {
-        if (service.verifyUserByPost(authentication, id)) {
-            service.deletePost(id);
-        } else {
-            throw new AccessDeniedException("You cannot delete someone else's post");
-        }
+    public void deletePost(@PathVariable long id) {
+        service.deletePost(id);
     }
 
     @PostMapping("/{id}/like")

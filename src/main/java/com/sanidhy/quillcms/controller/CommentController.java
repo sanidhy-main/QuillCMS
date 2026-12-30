@@ -52,22 +52,17 @@ public class CommentController {
     }
 
     @PatchMapping("/comments/{id}")
-    public CommentResponseDTO editComment(Authentication authentication, @PathVariable long id, @RequestBody UpdateCommentDTO dto) {
-        String username = authentication.getName();
-        User user = userService.getEntityByUsername(username);
-
-        return commentService.editComment(id, dto, user);
+    public CommentResponseDTO editComment(@PathVariable long id, @RequestBody UpdateCommentDTO dto) {
+        return commentService.editComment(id, dto);
     }
 
+    @PreAuthorize("hasRole('ADMIN') or @commentService.isOwner(authentication, #id)")
     @DeleteMapping("/comments/{id}")
-    public void deleteComment(Authentication authentication, @PathVariable long id) {
-        String username = authentication.getName();
-        User user = userService.getEntityByUsername(username);
-
-        commentService.deleteComment(id, user);
+    public void deleteComment(@PathVariable long id) {
+        commentService.deleteComment(id);
     }
 
-    @PutMapping("/comments/{id}/like")
+    @PostMapping("/comments/{id}/like")
     public void likeComment(Authentication authentication, @PathVariable long id) {
         String username = authentication.getName();
         User user = userService.getEntityByUsername(username);

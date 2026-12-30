@@ -16,6 +16,7 @@ import java.util.List;
 import com.sanidhy.quillcms.exception.NotLikedException;
 import com.sanidhy.quillcms.exception.UnauthorisedActionException;
 import java.util.ArrayList;
+import org.springframework.security.core.Authentication;
 
 @Service
 @Transactional
@@ -145,5 +146,14 @@ public class CommentService {
         }
 
         return response;
+    }
+
+    public boolean isOwner(Authentication authentication, long commentId) {
+        Comment comment = commentRepository.findById(commentId)
+                .orElseThrow(() ->
+                        new CommentNotFoundException("Comment not found"));
+
+        return comment.getUser().getUsername()
+                .equals(authentication.getName());
     }
 }

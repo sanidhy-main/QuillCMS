@@ -103,15 +103,13 @@ public class PostService {
         postRepository.delete(post);
     }
 
-    public boolean verifyUserByPost(Authentication authentication, long id) {
+    public boolean isOwner(Authentication authentication, long id) {
         Post post = postRepository.findById(id)
-                .orElseThrow(() -> new PostNotFoundException("Post not found"));
+                .orElseThrow(() ->
+                        new PostNotFoundException("Post not found"));
 
-        User user = post.getUser();
-        String username = user.getUsername();
-        String current = authentication.getName();
-
-        return username.equals(current);
+        return post.getUser().getUsername()
+                .equals(authentication.getName());
     }
 
     public List<PostResponseDTO> getAllPosts() {

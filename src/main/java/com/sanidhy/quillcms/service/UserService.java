@@ -87,10 +87,27 @@ public class UserService {
 
     public UserResponseDTO updateUser(String username, UpdateUserDTO dto) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new UserNotFoundException("User not found"));
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
 
-        if (dto.getUsername() != null) {
+        if (dto.getUsername() != null &&
+                !dto.getUsername().equals(user.getUsername())) {
+
+            if (userRepository.existsByUsername(dto.getUsername())) {
+                throw new UsernameAlreadyExistsException("Username already exists");
+            }
+
             user.setUsername(dto.getUsername());
+        }
+
+        if (dto.getEmail() != null &&
+                !dto.getEmail().equals(user.getEmail())) {
+
+            if (userRepository.existsByEmail(dto.getEmail())) {
+                throw new EmailAlreadyExistsException("Email already exists");
+            }
+
+            user.setEmail(dto.getEmail());
         }
 
         if (dto.getBio() != null) {
@@ -101,20 +118,8 @@ public class UserService {
             user.setDob(dto.getDob());
         }
 
-        if (dto.getEmail() != null) {
-            user.setEmail(dto.getEmail());
-        }
-
         if (dto.getMobileNumber() != null) {
             user.setMobileNumber(dto.getMobileNumber());
-        }
-
-        if (userRepository.existsByUsername(dto.getUsername())) {
-            throw new UsernameAlreadyExistsException("Username already exists");
-        }
-
-        if (userRepository.existsByEmail(dto.getEmail())) {
-            throw new EmailAlreadyExistsException("Email already exists");
         }
 
         return userMapper.toResponseDTO(user);
