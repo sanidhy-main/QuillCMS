@@ -21,11 +21,12 @@ public class Post {
     @Column(name = "post_id")
     private long id;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = false)
+    private User user;
     private User user;
 
-    @Column(name = "body")
+    @Column(name = "body", nullable = false, length = 10000)
     private String body;
 
     @ManyToMany

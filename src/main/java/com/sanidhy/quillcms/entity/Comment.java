@@ -23,15 +23,15 @@ public class Comment {
     @Column(name = "comment_id")
     private long id;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne
-    @JoinColumn(name = "post_id", referencedColumnName = "post_id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "post_id", nullable = false)
     private Post post;
 
-    @Column(name = "body")
+    @Column(name = "body", nullable = false, length = 5000)
     private String body;
 
     @ManyToOne

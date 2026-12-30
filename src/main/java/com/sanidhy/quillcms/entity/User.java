@@ -22,7 +22,7 @@ public class User {
     @Column(name = "id")
     private long id;
 
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, length = 20)
     private String username;
 
     @Column(name = "bio")
@@ -34,13 +34,13 @@ public class User {
     @Column(name = "is_admin")
     private boolean isAdmin;
 
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, length = 254)
     private String email;
 
-    @Column(name = "mobile_number")
+    @Column(name = "mobile_number", length = 16)
     private String mobileNumber;
 
-    @Column(name = "hashed_password")
+    @Column(name = "hashed_password", nullable = false)
     private String hashedPassword;
 
     @ManyToMany
@@ -136,7 +136,7 @@ public class User {
 
         User user = (User) obj;
 
-        return id != 0 && id == user.id;
+        return id != 0 && id == user.getId();
     }
 
     @Override
