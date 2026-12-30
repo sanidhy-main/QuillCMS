@@ -35,7 +35,7 @@ public class PostController {
     }
 
     @PostMapping
-    public PostResponseDTO createPost(Authentication authentication, @RequestBody CreatePostDTO dto) {
+    public PostResponseDTO createPost(Authentication authentication, @Valid @RequestBody CreatePostDTO dto) {
         String username = authentication.getName();
         User user = userService.getEntityByUsername(username);
 
@@ -54,7 +54,7 @@ public class PostController {
     }
 
     @PatchMapping("/{id}")
-    public PostResponseDTO editPost(@PathVariable long id, @RequestBody UpdatePostDTO dto, Authentication authentication) {
+    public PostResponseDTO editPost(@PathVariable long id, @Valid @RequestBody UpdatePostDTO dto, Authentication authentication) {
         if (service.verifyUserByPost(authentication, id)) {
             return service.editPost(id, dto);
         } else {
