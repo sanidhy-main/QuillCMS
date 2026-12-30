@@ -50,6 +50,10 @@ public class Post {
         return this.body;
     }
 
+    public void setId(long id) {
+        this.id = id;
+    }
+
     public void setBody(String body) {
         this.body = body;
     }

@@ -14,6 +14,7 @@ import com.sanidhy.quillcms.exception.CommentNotFoundException;
 import com.sanidhy.quillcms.dto.comment.UpdateCommentDTO;
 import java.util.List;
 import com.sanidhy.quillcms.exception.NotLikedException;
+import com.sanidhy.quillcms.exception.UnauthorisedActionException;
 import java.util.ArrayList;
 
 @Service
@@ -50,9 +51,13 @@ public class CommentService {
         return commentMapper.toResponseDTO(savedComment);
     }
 
-    public CommentResponseDTO editComment(long commentId, UpdateCommentDTO dto) {
+    public CommentResponseDTO editComment(long commentId, UpdateCommentDTO dto, User user) {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new CommentNotFoundException("Comment not found"));
+
+        if (comment.getUser().getId() != user.getId()) {
+            throw new UnauthorisedActionException("Comment does not belong to user");
+        }
 
         commentMapper.updateEntity(comment, dto);
 
@@ -85,9 +90,13 @@ public class CommentService {
         commentRepository.save(comment);
     }
 
-    public void deleteComment(long commentId) {
+    public void deleteComment(long commentId, User user) {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new CommentNotFoundException("Comment not found"));
+
+        if (comment.getUser().getId() != user.getId()) {
+            throw new UnauthorisedActionException("Comment does not belong to user");
+        }
 
         deleteCommentTree(comment);
     }
@@ -114,5 +123,27 @@ public class CommentService {
         }
 
         return allComments;
+    }
+
+    public CommentResponseDTO getCommentById(long commentId) {
+        Comment comment = commentRepository.findById(commentId)
+                .orElseThrow(() -> new CommentNotFoundException("Comment not found"));
+
+        return commentMapper.toResponseDTO(comment);
+    }
+
+    public List<CommentResponseDTO> getReplies(long commentId) {
+        Comment comment = commentRepository.findById(commentId)
+                .orElseThrow(() -> new CommentNotFoundException("Comment not found"));
+
+        List<Comment> replies = commentRepository.findByParentComment_Id(commentId);
+
+        List<CommentResponseDTO> response = new ArrayList<>();
+
+        for (Comment reply : replies) {
+            response.add(commentMapper.toResponseDTO(reply));
+        }
+
+        return response;
     }
 }

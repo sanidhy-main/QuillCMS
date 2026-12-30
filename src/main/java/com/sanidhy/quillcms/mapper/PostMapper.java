@@ -16,6 +16,13 @@ public class PostMapper {
         return post;
     }
 
+    public Post toEntity(PostResponseDTO dto) {
+        Post post = new Post();
+        post.setId(dto.getId());
+        post.setBody(dto.getBody());
+        return post;
+    }
+
     public PostResponseDTO toResponseDTO(Post post) {
         PostResponseDTO response = new PostResponseDTO();
 
