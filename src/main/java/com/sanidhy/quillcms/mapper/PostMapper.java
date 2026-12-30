@@ -26,9 +26,12 @@ public class PostMapper {
     public PostResponseDTO toResponseDTO(Post post) {
         PostResponseDTO response = new PostResponseDTO();
 
-        response.setBody(post.getBody());
         response.setId(post.getId());
+        response.setBody(post.getBody());
         response.setLikes(post.getLikes().size());
+
+        response.setUserId(post.getUser().getId());
+        response.setUsername(post.getUser().getUsername());
 
         return response;
     }
