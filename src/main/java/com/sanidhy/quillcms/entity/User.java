@@ -119,6 +119,10 @@ public class User {
         return this.isAdmin;
     }
 
+    public String getHashedPassword() {
+        return this.hashedPassword;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
