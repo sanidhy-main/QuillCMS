@@ -1,6 +1,7 @@
 package com.sanidhy.quillcms.dto.comment;
 
 public class UpdateCommentDTO {
+    @Size(min = 1, max = 5000)
     private String body;
 
     public String getBody() {

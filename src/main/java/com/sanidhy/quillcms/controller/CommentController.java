@@ -30,7 +30,7 @@ public class CommentController {
     }
 
     @PostMapping("/posts/{postId}/comments")
-    public CommentResponseDTO commentOnPost(Authentication authentication, @PathVariable long postId, @RequestBody CreateCommentDTO dto) {
+    public CommentResponseDTO commentOnPost(Authentication authentication, @PathVariable long postId, @Valid @RequestBody CreateCommentDTO dto) {
         String username = authentication.getName();
         User user = userService.getEntityByUsername(username);
         Post post = postService.getPostEntityById(postId);
@@ -39,7 +39,7 @@ public class CommentController {
     }
 
     @PostMapping("/comments/{id}/replies")
-    public CommentResponseDTO replyToComment(Authentication authentication, @PathVariable long id, @RequestBody CreateCommentDTO dto) {
+    public CommentResponseDTO replyToComment(Authentication authentication, @PathVariable long id, @Valid @RequestBody CreateCommentDTO dto) {
         String username = authentication.getName();
         User user = userService.getEntityByUsername(username);
 
@@ -52,7 +52,7 @@ public class CommentController {
     }
 
     @PatchMapping("/comments/{id}")
-    public CommentResponseDTO editComment(@PathVariable long id, @RequestBody UpdateCommentDTO dto) {
+    public CommentResponseDTO editComment(@PathVariable long id, @Valid @RequestBody UpdateCommentDTO dto) {
         return commentService.editComment(id, dto);
     }
 

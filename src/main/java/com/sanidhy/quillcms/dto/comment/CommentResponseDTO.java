@@ -1,9 +1,5 @@
 package com.sanidhy.quillcms.dto.comment;
 
-import com.sanidhy.quillcms.dto.user.UserResponseDTO;
-import java.util.Set;
-import java.util.HashSet;
-
 public class CommentResponseDTO {
     private long id;
     private String body;
