@@ -1,13 +1,11 @@
 package com.sanidhy.quillcms.controller;
 
 import com.sanidhy.quillcms.dto.comment.CreateCommentDTO;
-import com.sanidhy.quillcms.dto.post.PostResponseDTO;
 import com.sanidhy.quillcms.entity.Post;
 import com.sanidhy.quillcms.entity.User;
 import com.sanidhy.quillcms.service.CommentService;
 import com.sanidhy.quillcms.service.PostService;
 import com.sanidhy.quillcms.service.UserService;
-import com.sanidhy.quillcms.mapper.PostMapper;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.sanidhy.quillcms.dto.comment.CommentResponseDTO;
@@ -35,10 +33,7 @@ public class CommentController {
     public CommentResponseDTO commentOnPost(Authentication authentication, @PathVariable long postId, @RequestBody CreateCommentDTO dto) {
         String username = authentication.getName();
         User user = userService.getEntityByUsername(username);
-
-        PostResponseDTO postResponse = postService.getPostById(postId);
-        PostMapper postMapper = new PostMapper();
-        Post post = postMapper.toEntity(postResponse);
+        Post post = postService.getPostEntityById(postId);
 
         return commentService.commentOnPost(post, user, dto);
     }

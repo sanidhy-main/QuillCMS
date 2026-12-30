@@ -81,11 +81,9 @@ public class PostService {
         return postMapper.toResponseDTO(post);
     }
 
-    public PostResponseDTO getPostById(long id) {
-        Post post = postRepository.findById(id)
+    public Post getPostEntityById(long id) {
+        return postRepository.findById(id)
                 .orElseThrow(() -> new PostNotFoundException("Post not found"));
-
-        return postMapper.toResponseDTO(post);
     }
 
     public void deletePost(long id) {
