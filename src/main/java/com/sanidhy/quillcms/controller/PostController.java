@@ -6,7 +6,9 @@ import com.sanidhy.quillcms.dto.post.UpdatePostDTO;
 import com.sanidhy.quillcms.dto.comment.CommentResponseDTO;
 
 import com.sanidhy.quillcms.entity.User;
+import com.sanidhy.quillcms.entity.Post;
 
+import com.sanidhy.quillcms.mapper.PostMapper;
 import com.sanidhy.quillcms.service.PostService;
 import com.sanidhy.quillcms.service.UserService;
 import com.sanidhy.quillcms.service.CommentService;
@@ -23,11 +25,13 @@ public class PostController {
     private final PostService service;
     private final UserService userService;
     private final CommentService commentService;
+    private final PostMapper postMapper;
 
-    public PostController(PostService service, UserService userService, CommentService commentService) {
+    public PostController(PostService service, UserService userService, CommentService commentService, PostMapper postMapper) {
         this.service = service;
         this.userService = userService;
         this.commentService = commentService;
+        this.postMapper = postMapper;
     }
 
     @PostMapping
@@ -45,7 +49,8 @@ public class PostController {
 
     @GetMapping("/{id}")
     public PostResponseDTO retrievePost(@PathVariable long id) {
-        return service.getPostById(id);
+        Post post = service.getPostEntityById(id);
+        return postMapper.toResponseDTO(post);
     }
 
     @PatchMapping("/{id}")
