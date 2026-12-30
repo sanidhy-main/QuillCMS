@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
 
 public class CreateUserDTO {
     @NotBlank
@@ -11,16 +13,19 @@ public class CreateUserDTO {
     private String username;
 
     private String bio;
+
+    @Past
     private LocalDate dob;
 
     @Email
     @NotBlank
     private String email;
 
+    @Pattern(regexp = "^[+]?[0-9]{7,15}$")
     private String mobileNumber;
 
     @NotBlank
-    @Size(min = 8)
+    @Size(min = 8, max = 72)
     private String password;
 
     public void setUsername(String username) {

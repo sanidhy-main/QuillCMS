@@ -3,11 +3,19 @@ package com.sanidhy.quillcms.dto.user;
 import java.time.LocalDate;
 
 public class UpdateUserDTO {
+    @Size(min = 3, max = 20)
     private String username;
-    private String bio;
-    private LocalDate dob;
+
+    @Email
     private String email;
+
+    @Pattern(regexp = "^[+]?[0-9]{7,15}$")
     private String mobileNumber;
+
+    @Past
+    private LocalDate dob;
+
+    private String bio;
 
     public void setUsername(String username) {
         this.username = username;
